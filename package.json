@@ -223,8 +223,14 @@
     "tinypool": "^2.1.2",
     "undici": "^6.29.1",
     "@fastify/busboy": "^3.2.2",
-    "tar": "^7.5.18",
+    "tar": "^8.0.0",
     "webpack-dev-middleware": "^7.4.6",
-    "esbuild": "^0.25.12"
+    "esbuild": "^0.25.12",
+    "minimatch@3": "^3.1.5",
+    "minimatch@5": "^5.1.9",
+    "minimatch@9": "^9.0.9",
+    "@storybook/addon-actions": {
+      "uuid": "^11.1.1"
+    }
   }
 }
