@@ -627,7 +627,7 @@ $ npm install
 ```
 
 [Node.js]: https://nodejs.org/
-[Node.js debugging]: https://nodejs.org/en/docs/guides/debugging-getting-started/
+[Node.js debugging]: https://nodejs.org/en/learn/getting-started/debugging/
 [npm]: https://www.npmjs.com/
 [nvm]: https://github.com/creationix/nvm
 
