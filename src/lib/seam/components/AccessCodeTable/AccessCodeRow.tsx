@@ -3,6 +3,7 @@ import classNames from 'classnames'
 
 import { ExclamationCircleOutlineIcon } from 'lib/icons/ExclamationCircleOutline.js'
 import { TriangleWarningOutlineIcon } from 'lib/icons/TriangleWarningOutline.js'
+import { isAccessCodeBeingRemoved } from 'lib/seam/access-codes/is-access-code-being-removed.js'
 import { AccessCodeMainIcon } from 'lib/seam/components/AccessCodeTable/AccessCodeMainIcon.js'
 import { AccessCodeMenu } from 'lib/seam/components/AccessCodeTable/AccessCodeMenu.js'
 import { CodeDetails } from 'lib/seam/components/AccessCodeTable/CodeDetails.js'
@@ -27,7 +28,7 @@ export function AccessCodeRow({
   disableEditAccessCode,
   disableDeleteAccessCode,
 }: AccessCodeRowProps): JSX.Element {
-  const isAccessCodeBeingRemoved = accessCode.status === 'removing'
+  const isBeingRemoved = isAccessCodeBeingRemoved(accessCode)
 
   const errorCount = accessCode.errors.length
   const warningCount = accessCode.warnings.length
@@ -44,14 +45,14 @@ export function AccessCodeRow({
     <TableRow onClick={onClick}>
       <TableCell
         className={classNames('seam-icon-cell', {
-          'seam-grayed-out': isAccessCodeBeingRemoved,
+          'seam-grayed-out': isBeingRemoved,
         })}
       >
         <AccessCodeMainIcon accessCode={accessCode} />
       </TableCell>
       <TableCell
         className={classNames('seam-name-cell', {
-          'seam-grayed-out': isAccessCodeBeingRemoved,
+          'seam-grayed-out': isBeingRemoved,
         })}
       >
         <Title className='seam-truncated-text'>{accessCode.name}</Title>

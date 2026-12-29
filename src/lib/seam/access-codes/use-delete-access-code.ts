@@ -52,7 +52,16 @@ export function useDeleteAccessCode(): UseMutationResult<
 
           return {
             ...accessCode,
-            status: 'removing',
+            pending_mutations: [
+              ...(accessCode.pending_mutations ?? []),
+              {
+                mutation_code: 'deleting',
+                message:
+                  'Seam is in the process of removing an access code from the device.',
+                created_at: new Date().toISOString(),
+                is_code_usable: true,
+              },
+            ],
           }
         }
       )

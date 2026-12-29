@@ -20,7 +20,7 @@ export function useDevices(
     queryKey: ['devices', 'list', params],
     queryFn: async () => {
       if (client == null) return []
-      const devices = await client.devices.list(params)
+      const devices = (await client.devices.list(params)) as Device[]
       for (const device of devices) {
         queryClient.setQueryData(
           ['devices', 'get', { device_id: device.device_id }],

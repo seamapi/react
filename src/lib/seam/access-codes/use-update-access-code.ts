@@ -57,7 +57,6 @@ export function useUpdateAccessCode(): UseMutationResult<
             starts_at: variables.starts_at ?? accessCode.starts_at,
             ends_at: variables.ends_at ?? accessCode.ends_at,
             type: variables.type ?? accessCode.type,
-            status: 'setting',
           }
         }
       )
@@ -75,7 +74,6 @@ export function useUpdateAccessCode(): UseMutationResult<
                 ...accessCode,
                 code: variables.code ?? accessCode.code,
                 name: variables.name ?? accessCode.name,
-                status: 'setting',
               }
             }
 
