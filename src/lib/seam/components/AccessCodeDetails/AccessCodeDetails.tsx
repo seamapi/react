@@ -25,6 +25,7 @@ import { Button } from 'lib/ui/Button.js'
 import { copyToClipboard } from 'lib/ui/clipboard.js'
 import { IconButton } from 'lib/ui/IconButton.js'
 import { ContentHeader } from 'lib/ui/layout/ContentHeader.js'
+import { DotDivider } from 'lib/ui/layout/DotDivider.js'
 import { Snackbar } from 'lib/ui/Snackbar/Snackbar.js'
 import { useIsDateInPast } from 'lib/ui/use-is-date-in-past.js'
 
@@ -218,6 +219,14 @@ export function AccessCodeDetails({
             )}
 
             <div className='seam-duration'>
+              {accessCode.display_status != null && (
+                <>
+                  <span className='seam-label'>
+                    {accessCode.display_status}
+                  </span>{' '}
+                  <DotDivider />{' '}
+                </>
+              )}
               <Duration accessCode={accessCode} />
             </div>
           </div>
@@ -321,18 +330,13 @@ function Duration(props: { accessCode: AccessCode }): JSX.Element | null {
     false
 
   if (accessCode.type === 'ongoing') {
-    return (
-      <span>
-        <span className='seam-label'>Active</span> (ongoing)
-      </span>
-    )
+    return <span>{t.ongoing}</span>
   }
 
   if (hasStarted && accessCode.ends_at != null) {
     return (
       <span>
-        <span className='seam-label'>{t.active}</span> {t.until}{' '}
-        {formatDurationDate(accessCode.ends_at)} {t.at}{' '}
+        {t.ends} {formatDurationDate(accessCode.ends_at)} {t.at}{' '}
         {formatTime(accessCode.ends_at)}
       </span>
     )
@@ -385,8 +389,7 @@ const t = {
   start: 'Start',
   end: 'End',
   starts: 'Starts',
-  active: 'Active',
-  until: 'until',
+  ends: 'Ends',
   as: 'as',
   at: 'at',
   editCode: 'Edit code',

@@ -105,6 +105,7 @@ export const seedFake = (db) => {
     code: '1234',
     common_code_key: null,
     type: 'ongoing',
+    display_status: 'Not working',
     pending_mutations: [],
     errors: [
       {
@@ -154,6 +155,7 @@ export const seedFake = (db) => {
     code: '1111',
     common_code_key: null,
     type: 'ongoing',
+    display_status: 'Active',
     pending_mutations: [],
     errors: [],
     warnings: [],
@@ -168,6 +170,7 @@ export const seedFake = (db) => {
     code: '3333',
     common_code_key: null,
     type: 'ongoing',
+    display_status: 'Not working',
     pending_mutations: [],
     errors: [
       {
@@ -189,6 +192,7 @@ export const seedFake = (db) => {
     code: '3334',
     common_code_key: null,
     type: 'ongoing',
+    display_status: 'Issuing',
     pending_mutations: [],
     errors: [],
     warnings: [
@@ -209,6 +213,7 @@ export const seedFake = (db) => {
     code: '4444',
     common_code_key: null,
     type: 'ongoing',
+    display_status: 'Deleting',
     pending_mutations: [
       {
         mutation_code: 'deleting',
