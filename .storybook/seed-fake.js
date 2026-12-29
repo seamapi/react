@@ -105,7 +105,7 @@ export const seedFake = (db) => {
     code: '1234',
     common_code_key: null,
     type: 'ongoing',
-    status: 'set',
+    pending_mutations: [],
     errors: [
       {
         error_code: 'account_disconnected',
@@ -121,10 +121,10 @@ export const seedFake = (db) => {
         created_at: '2023-06-27T22:50:19.440Z',
       },
       {
-        error_code: 'failed_to_set_on_device',
+        error_code: 'failed_to_issue',
         is_access_code_error: true,
         message:
-          'An error occurred when we tried to set the access code on the device. We will continue to try and set the code on the device in case the error was temporary.',
+          'Seam was unable to issue this access code before its start time, so the recipient may be unable to unlock the device.',
         created_at: '2023-06-27T06:01:11.885Z',
       },
       {
@@ -137,9 +137,9 @@ export const seedFake = (db) => {
     ],
     warnings: [
       {
-        warning_code: 'delay_in_setting_on_device',
+        warning_code: 'delay_in_issuing',
         message:
-          'There was an unusually long delay in programming the code onto the device. For time bound codes, this is sent when the code enters its active time. Note that this is a temporary warning and might be removed if the code is successfully set.',
+          'Seam has not yet issued this access code, even though its start time is approaching, so access may not be ready when the recipient arrives.',
         created_at: '2023-06-27T06:01:11.885Z',
       },
     ],
@@ -154,7 +154,7 @@ export const seedFake = (db) => {
     code: '1111',
     common_code_key: null,
     type: 'ongoing',
-    status: 'set',
+    pending_mutations: [],
     errors: [],
     warnings: [],
     is_managed: true,
@@ -168,13 +168,13 @@ export const seedFake = (db) => {
     code: '3333',
     common_code_key: null,
     type: 'ongoing',
-    status: 'set',
+    pending_mutations: [],
     errors: [
       {
-        error_code: 'failed_to_set_on_device',
+        error_code: 'failed_to_issue',
         is_access_code_error: true,
         message:
-          'An error occurred when we tried to set the access code on the device. We will continue to try and set the code on the device in case the error was temporary.',
+          'Seam was unable to issue this access code before its start time, so the recipient may be unable to unlock the device.',
       },
     ],
     warnings: [],
@@ -189,13 +189,13 @@ export const seedFake = (db) => {
     code: '3334',
     common_code_key: null,
     type: 'ongoing',
-    status: 'set',
+    pending_mutations: [],
     errors: [],
     warnings: [
       {
-        warning_code: 'delay_in_setting_on_device',
+        warning_code: 'delay_in_issuing',
         message:
-          'There was an unusually long delay in programming the code onto the device. For time bound codes, this is sent when the code enters its active time. Note that this is a temporary warning and might be removed if the code is successfully set.',
+          'Seam has not yet issued this access code, even though its start time is approaching, so access may not be ready when the recipient arrives.',
       },
     ],
     is_managed: true,
@@ -209,7 +209,15 @@ export const seedFake = (db) => {
     code: '4444',
     common_code_key: null,
     type: 'ongoing',
-    status: 'removing',
+    pending_mutations: [
+      {
+        mutation_code: 'deleting',
+        message:
+          'Seam is in the process of removing an access code from the device.',
+        created_at: '2023-06-27T06:01:11.885Z',
+        is_code_usable: true,
+      },
+    ],
     errors: [],
     warnings: [],
     is_managed: true,

@@ -1,6 +1,7 @@
 import type { AccessCode } from '@seamapi/types/connect'
 
 import { CopyIcon } from 'lib/icons/Copy.js'
+import { isAccessCodeBeingRemoved } from 'lib/seam/access-codes/is-access-code-being-removed.js'
 import { useDeleteAccessCode } from 'lib/seam/access-codes/use-delete-access-code.js'
 import { Button } from 'lib/ui/Button.js'
 import { copyToClipboard } from 'lib/ui/clipboard.js'
@@ -58,7 +59,7 @@ function Content({
   toggleDeleteConfirmation,
 }: ContentProps): JSX.Element {
   const deleteAccessCode = useDeleteAccessCode()
-  const isAccessCodeBeingRemoved = accessCode.status === 'removing'
+  const isBeingRemoved = isAccessCodeBeingRemoved(accessCode)
 
   if (deleteConfirmationVisible) {
     return (
@@ -105,10 +106,10 @@ function Content({
       </MenuItem>
       <div className='seam-divider' />
       <MenuItem onClick={onViewDetails}>{t.viewCodeDetails}</MenuItem>
-      {!disableEditAccessCode && !isAccessCodeBeingRemoved && (
+      {!disableEditAccessCode && !isBeingRemoved && (
         <MenuItem onClick={onEdit}>{t.editCode}</MenuItem>
       )}
-      {!disableDeleteAccessCode && !isAccessCodeBeingRemoved && (
+      {!disableDeleteAccessCode && !isBeingRemoved && (
         <>
           <div className='seam-divider' />
           <MenuItem

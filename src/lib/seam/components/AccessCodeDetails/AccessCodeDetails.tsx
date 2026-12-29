@@ -4,6 +4,7 @@ import { DateTime } from 'luxon'
 import { useCallback, useEffect, useState } from 'react'
 
 import { CopyIcon } from 'lib/icons/Copy.js'
+import { isAccessCodeBeingRemoved } from 'lib/seam/access-codes/is-access-code-being-removed.js'
 import { useAccessCode } from 'lib/seam/access-codes/use-access-code.js'
 import { useDeleteAccessCode } from 'lib/seam/access-codes/use-delete-access-code.js'
 import { AccessCodeDevice } from 'lib/seam/components/AccessCodeDetails/AccessCodeDevice.js'
@@ -106,7 +107,7 @@ export function AccessCodeDetails({
   }
 
   const name = accessCode.name ?? t.fallbackName
-  const isAccessCodeBeingRemoved = accessCode.status === 'removing'
+  const isBeingRemoved = isAccessCodeBeingRemoved(accessCode)
 
   if (editFormOpen) {
     return (
@@ -169,7 +170,7 @@ export function AccessCodeDetails({
         message: warning.message,
       })),
 
-    ...(isAccessCodeBeingRemoved
+    ...(isBeingRemoved
       ? [
           {
             variant: 'warning' as const,
@@ -235,7 +236,7 @@ export function AccessCodeDetails({
                 <Button
                   size='small'
                   onClick={handleEdit}
-                  disabled={isAccessCodeBeingRemoved || isDeleting}
+                  disabled={isBeingRemoved || isDeleting}
                 >
                   {t.editCode}
                 </Button>
@@ -245,7 +246,7 @@ export function AccessCodeDetails({
                   <Button
                     size='small'
                     onClick={handleDelete}
-                    disabled={isAccessCodeBeingRemoved || isDeleting}
+                    disabled={isBeingRemoved || isDeleting}
                   >
                     {t.deleteCode}
                   </Button>

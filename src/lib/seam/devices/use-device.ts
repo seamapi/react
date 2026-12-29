@@ -18,7 +18,7 @@ export function useDevice(
     queryKey: ['devices', 'get', params],
     queryFn: async () => {
       if (client == null) return null
-      return await client.devices.get(params)
+      return (await client.devices.get(params)) as Device
     },
   })
 

@@ -42,6 +42,7 @@ const meta: Meta<typeof AccessCodeForm> = {
       warnings: [],
       created_at: '',
       is_managed: true,
+      is_online: false,
     },
   },
 }

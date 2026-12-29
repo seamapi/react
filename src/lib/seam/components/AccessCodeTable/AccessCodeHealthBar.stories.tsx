@@ -40,7 +40,9 @@ export const Content: Story = {
               created_at: '2023-05-08T22:38:30.963Z',
               type: 'ongoing',
               code: '1234',
-              status: 'setting',
+              display_status: 'Issuing',
+              is_issued: false,
+              pending_mutations: [],
               workspace_id: 'workspace_1',
               is_managed: true,
               is_one_time_use: false,
@@ -48,7 +50,7 @@ export const Content: Story = {
               is_backup: false,
               is_backup_access_code_available: false,
               common_code_key: null,
-              is_external_modification_allowed: false,
+              allow_external_modifications: false,
               errors: [
                 {
                   error_code: 'account_disconnected',
@@ -60,9 +62,9 @@ export const Content: Story = {
               ],
               warnings: [
                 {
-                  warning_code: 'delay_in_removing_from_device',
+                  warning_code: 'delay_in_issuing',
                   message:
-                    'There was a delay removing this access code from the device.',
+                    'Seam has not yet issued this access code, even though its start time is approaching.',
                 },
               ],
             },
@@ -73,7 +75,9 @@ export const Content: Story = {
               created_at: '2023-05-08T22:38:30.963Z',
               type: 'ongoing',
               code: '1234',
-              status: 'setting',
+              display_status: 'Issuing',
+              is_issued: false,
+              pending_mutations: [],
               workspace_id: 'workspace_1',
               is_backup_access_code_available: false,
               is_managed: true,
@@ -81,7 +85,7 @@ export const Content: Story = {
               is_offline_access_code: false,
               is_backup: false,
               common_code_key: null,
-              is_external_modification_allowed: false,
+              allow_external_modifications: false,
               errors: [
                 {
                   error_code: 'account_disconnected',
@@ -93,9 +97,9 @@ export const Content: Story = {
               ],
               warnings: [
                 {
-                  warning_code: 'delay_in_removing_from_device',
+                  warning_code: 'delay_in_issuing',
                   message:
-                    'There was a delay removing this access code from the device.',
+                    'Seam has not yet issued this access code, even though its start time is approaching.',
                 },
               ],
             },
