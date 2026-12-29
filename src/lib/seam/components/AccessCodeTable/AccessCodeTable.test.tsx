@@ -1,12 +1,17 @@
-import { afterEach, expect, test } from 'vitest'
+import { SeamHttpAccessCodes } from '@seamapi/http/connect'
+import { afterEach, expect, test, vi } from 'vitest'
 
 import type { ApiTestContext } from 'fixtures/api.js'
 import { cleanup, fireEvent, render, screen } from 'fixtures/react.js'
+import { useUpdateAccessCode } from 'lib/seam/access-codes/use-update-access-code.js'
 import { AccessCodeDetails } from 'lib/seam/components/AccessCodeDetails/AccessCodeDetails.js'
 
 import { AccessCodeTable } from './AccessCodeTable.js'
 
-afterEach(cleanup)
+afterEach(() => {
+  cleanup()
+  vi.restoreAllMocks()
+})
 
 const removingMessage = 'This access code is currently being removed.'
 
@@ -72,4 +77,55 @@ test<ApiTestContext>('AccessCodeDetails shows a code as being removed after dele
   expect(screen.queryByText(removingMessage)).toBeNull()
   fireEvent.click(button)
   await screen.findByText(removingMessage)
+})
+
+test<ApiTestContext>('AccessCodeDetails shows the display status', async (ctx) => {
+  const { accessCodeId } = addAccessCode(ctx, [])
+  ctx.database.updateAccessCode({
+    access_code_id: accessCodeId,
+    ...{ display_status: 'Not working' },
+  })
+  render(<AccessCodeDetails accessCodeId={accessCodeId} />, ctx)
+  await screen.findByText('Not working')
+  expect(screen.queryByText('Active')).toBeNull()
+})
+
+test<ApiTestContext>('AccessCodeDetails omits the status when display_status is missing', async (ctx) => {
+  const { accessCodeId } = addAccessCode(ctx, [])
+  render(<AccessCodeDetails accessCodeId={accessCodeId} />, ctx)
+  await screen.findByText('Test Code')
+  expect(document.querySelector('.seam-duration')?.textContent).toBe('Ongoing')
+})
+
+test<ApiTestContext>('useUpdateAccessCode refetches the access code', async (ctx) => {
+  vi.spyOn(SeamHttpAccessCodes.prototype, 'update').mockReturnValue(
+    undefined as never
+  )
+  const { accessCodeId } = addAccessCode(ctx, [])
+  function UpdateButton(): JSX.Element {
+    const { mutate } = useUpdateAccessCode()
+    return (
+      <button
+        onClick={() => {
+          mutate({ access_code_id: accessCodeId, name: 'New Name' })
+        }}
+      >
+        Update
+      </button>
+    )
+  }
+  render(
+    <>
+      <AccessCodeDetails accessCodeId={accessCodeId} />
+      <UpdateButton />
+    </>,
+    ctx
+  )
+  await screen.findByText('Test Code')
+  ctx.database.updateAccessCode({
+    access_code_id: accessCodeId,
+    ...{ display_status: 'Updating' },
+  })
+  fireEvent.click(screen.getByText('Update'))
+  await screen.findByText('Updating')
 })

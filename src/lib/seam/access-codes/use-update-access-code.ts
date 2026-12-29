@@ -81,6 +81,15 @@ export function useUpdateAccessCode(): UseMutationResult<
           })
         }
       )
+
+      void queryClient.invalidateQueries({
+        queryKey: [
+          'access_codes',
+          'get',
+          { access_code_id: variables.access_code_id },
+        ],
+      })
+      void queryClient.invalidateQueries({ queryKey: ['access_codes', 'list'] })
     },
   })
 }
